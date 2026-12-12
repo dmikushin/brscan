@@ -576,7 +576,7 @@ StatusChk(char *lpBuff, int nDataSize)
 					length = 0;		// clear
 				else
 					// Acquire the information of raster data size
-					length = ((unsigned char)pt[1] << 8) | (unsigned char)pt[2]; // big-endian for brscan4 models
+					length = (unsigned char)pt[1] | ((unsigned char)pt[2] << 8); // little-endian (brscan2/3); brscan4 models never reach StatusChk
 
 				if( nDataSize < ( length + 3) ){	// length+3 = head(1B)+length(2B)+data(length)
 					break;
@@ -1571,7 +1571,7 @@ PageScan( Brother_Scanner *this, char *lpFwBuf, int nMaxLen, int *lpFwLen )
 					length = 0;		// �����
 				else
 					// �饹���ǡ���Ĺ�μ���
-					length = ((unsigned char)pt[1] << 8) | (unsigned char)pt[2]; // big-endian for brscan4 models
+					length = (unsigned char)pt[1] | ((unsigned char)pt[2] << 8); // little-endian (brscan2/3); brscan4 models never reach StatusChk
 
 				if (wDataLineCnt < 3) {
 					WriteLog("  LineParser[%d]: head=0x%02x len=%u remain=%lu pt=%02x %02x %02x %02x %02x %02x",
